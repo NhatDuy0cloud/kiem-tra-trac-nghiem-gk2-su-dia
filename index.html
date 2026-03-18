@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc nghiệm GK2 Sử - Địa</title>
+  <style>
+    :root {
+      --bg-1: #07111f;
+      --bg-2: #0d1b2a;
+      --bg-3: #132238;
+      --card: rgba(255,255,255,0.08);
+      --card-strong: rgba(255,255,255,0.12);
+      --text: #eef6ff;
+      --muted: #a8bfd8;
+      --line: rgba(255,255,255,0.12);
+      --accent: #7c9cff;
+      --accent-2: #74f0d4;
+      --danger: #ff6b81;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --blur: blur(20px);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,156,255,0.24), transparent 22%),
+        radial-gradient(circle at 85% 10%, rgba(116,240,212,0.18), transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(124,156,255,0.16), transparent 25%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.28;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatGlow 10s ease-in-out infinite alternate;
+    }
+
+    body::before {
+      top: 8%;
+      left: -80px;
+      background: #6d89ff;
+    }
+
+    body::after {
+      right: -100px;
+      bottom: 10%;
+      background: #55ddc8;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes floatGlow {
+      from { transform: translateY(-10px) scale(1); }
+      to { transform: translateY(18px) scale(1.06); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: min(1200px, calc(100% - 32px));
+      margin: 24px auto 40px;
+    }
+
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--line);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      box-shadow: var(--shadow);
+    }
+
+    .hidden { display: none !important; }
+
+    .lock-screen {
+      min-height: calc(100vh - 64px);
+      display: grid;
+      place-items: center;
+    }
+
+    .lock-card {
+      width: min(520px, 100%);
+      padding: 34px;
+      border-radius: var(--radius-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lock-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 40%, rgba(124,156,255,0.10));
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.2px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    .lock-title {
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.08;
+      margin-top: 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .lock-subtitle {
+      margin-top: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .lock-form {
+      margin-top: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 14px 16px;
+      transition: 0.25s ease;
+    }
+
+    .field:focus-within {
+      border-color: rgba(124,156,255,0.7);
+      box-shadow: 0 0 0 4px rgba(124,156,255,0.12);
+      transform: translateY(-1px);
+    }
+
+    .field input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .field input::placeholder { color: #8ea7c2; }
+
+    .btn {
+      border: none;
+      outline: none;
+      border-radius: 18px;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--accent), #8f7cff, var(--accent-2));
+      box-shadow: 0 14px 28px rgba(124,156,255,0.26);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .error {
+      min-height: 20px;
+      color: #ff9aad;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .main {
+      display: grid;
+      gap: 18px;
+      animation: fadeUp 0.55s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      border-radius: 30px;
+      padding: 28px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(116,240,212,0.22), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .hero h2 {
+      font-size: clamp(26px, 3.2vw, 40px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-top: 14px;
+    }
+
+    .hero p {
+      margin-top: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 760px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(110px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      letter-spacing: -0.04em;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 18px;
+      border-radius: 26px;
+      padding: 18px;
+    }
+
+    .side-section + .side-section { margin-top: 18px; }
+
+    .side-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #e8f1ff;
+    }
+
+    .progress-shell {
+      height: 12px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.35s ease;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .q-nav {
+      height: 46px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .q-nav:hover {
+      transform: translateY(-2px);
+      border-color: rgba(124,156,255,0.55);
+    }
+
+    .q-nav.active {
+      background: linear-gradient(135deg, rgba(124,156,255,0.34), rgba(116,240,212,0.24));
+      border-color: rgba(124,156,255,0.72);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+
+    .q-nav.done {
+      background: rgba(116,240,212,0.16);
+      border-color: rgba(116,240,212,0.36);
+    }
+
+    .content {
+      display: grid;
+      gap: 18px;
+    }
+
+    .toolbar {
+      border-radius: 24px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .question-card {
+      border-radius: 28px;
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+    }
+
+    .question-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent 30%, rgba(124,156,255,0.06));
+      pointer-events: none;
+    }
+
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .question-no {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-weight: 800;
+    }
+
+    .question-title {
+      position: relative;
+      z-index: 1;
+      margin-top: 18px;
+      font-size: clamp(22px, 2.5vw, 30px);
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+    }
+
+    .options {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .option {
+      position: relative;
+    }
+
+    .option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option label {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      cursor: pointer;
+      transition: 0.22s ease;
+      user-select: none;
+    }
+
+    .option label:hover {
+      transform: translateY(-2px);
+      border-color: rgba(124,156,255,0.5);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+    }
+
+    .option-bullet {
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    .option-text {
+      line-height: 1.65;
+      color: #edf5ff;
+    }
+
+    .option input:checked + label {
+      background: linear-gradient(135deg, rgba(124,156,255,0.22), rgba(116,240,212,0.12));
+      border-color: rgba(124,156,255,0.72);
+      box-shadow: 0 14px 30px rgba(76, 111, 220, 0.22);
+    }
+
+    .option input:checked + label .option-bullet {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07111f;
+      border-color: transparent;
+    }
+
+    .question-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .summary-panel {
+      border-radius: 28px;
+      padding: 24px;
+      display: none;
+    }
+
+    .summary-panel.show { display: block; animation: fadeUp 0.4s ease; }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .summary-top p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 10px;
+      max-width: 720px;
+    }
+
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .summary-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .summary-card strong {
+      font-size: 28px;
+      display: block;
+      letter-spacing: -0.04em;
+    }
+
+    .summary-card span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .review-item {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .review-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .review-item span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .status {
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .status.done {
+      color: #8ff1dd;
+      background: rgba(116,240,212,0.12);
+      border-color: rgba(116,240,212,0.28);
+    }
+
+    .status.todo {
+      color: #ffc3cd;
+      background: rgba(255,107,129,0.10);
+      border-color: rgba(255,107,129,0.24);
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+      margin-top: 14px;
+    }
+
+    .legend {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .legend-chip {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .legend-chip.correct { background: rgba(116,240,212,0.22); border-color: rgba(116,240,212,0.45); }
+    .legend-chip.incorrect { background: rgba(255,107,129,0.18); border-color: rgba(255,107,129,0.45); }
+    .legend-chip.missed { background: rgba(255,208,122,0.18); border-color: rgba(255,208,122,0.45); }
+
+    .option.correct-answer label {
+      background: linear-gradient(135deg, rgba(116,240,212,0.22), rgba(116,240,212,0.08));
+      border-color: rgba(116,240,212,0.52);
+      box-shadow: 0 14px 30px rgba(30, 120, 105, 0.18);
+    }
+
+    .option.correct-answer label .option-bullet {
+      background: linear-gradient(135deg, #74f0d4, #b8fff0);
+      color: #062219;
+      border-color: transparent;
+    }
+
+    .option.wrong-answer label {
+      background: linear-gradient(135deg, rgba(255,107,129,0.20), rgba(255,107,129,0.08));
+      border-color: rgba(255,107,129,0.45);
+      box-shadow: 0 14px 30px rgba(160, 50, 75, 0.16);
+    }
+
+    .option.missed-answer label {
+      background: linear-gradient(135deg, rgba(255,208,122,0.18), rgba(255,208,122,0.08));
+      border-color: rgba(255,208,122,0.45);
+    }
+
+    .option-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .option-tag.correct {
+      color: #9ff6e5;
+      background: rgba(116,240,212,0.10);
+      border-color: rgba(116,240,212,0.24);
+    }
+
+    .option-tag.wrong {
+      color: #ffc3cd;
+      background: rgba(255,107,129,0.10);
+      border-color: rgba(255,107,129,0.24);
+    }
+
+    .score-banner {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(124,156,255,0.18), rgba(116,240,212,0.12));
+      border: 1px solid rgba(124,156,255,0.24);
+    }
+
+    .score-banner strong {
+      display: block;
+      font-size: 32px;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .question-grid { grid-template-columns: repeat(7, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .app { width: min(100% - 20px, 100%); margin: 10px auto 24px; }
+      .lock-card, .hero, .sidebar, .toolbar, .question-card, .summary-panel { padding: 18px; border-radius: 22px; }
+      .hero-stats, .summary-cards { grid-template-columns: 1fr; }
+      .question-grid { grid-template-columns: repeat(5, 1fr); }
+      .question-actions .btn { width: 100%; }
+      .question-actions { display: grid; }
+    }
+
+    @media (max-width: 520px) {
+      .question-grid { grid-template-columns: repeat(4, 1fr); }
+      .q-nav { height: 42px; border-radius: 14px; }
+      .lock-title, .hero h2, .question-title { word-break: break-word; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section id="lockScreen" class="lock-screen">
+      <div class="lock-card glass">
+        <span class="badge">🔐Đăng nhập</span>
+        <h1 class="lock-title">Trắc nghiệm GK2 Sử - Địa</h1>
+        <p class="lock-subtitle">
+            Chào bạn, Sử địa tới chơi! - Học xong trắc nghiệm nhận ngay điểm 10!
+        </p>
+
+        <form id="passwordForm" class="lock-form" autocomplete="off">
+          <div class="field">
+            <span>🗝️</span>
+            <input id="passwordInput" type="password" placeholder="Nhập mật khẩu truy cập" />
+          </div>
+          <button class="btn btn-primary" type="submit">Mở đề trắc nghiệm</button>
+          <div id="passwordError" class="error"></div>
+        </form>
+      </div>
+    </section>
+
+    <main id="mainApp" class="main hidden">
+      <section class="hero glass">
+        <div class="hero-top">
+          <div>
+            <span class="badge">✨Trắc nghiệm</span>
+            <h2>Bộ câu hỏi trắc nghiệm giữa kì 2<br />Lịch sử - Địa lí</h2>
+            <p>
+                Lấy cảm hứng giao diện từ trang thi.lms360.vn (nhưng xịn hơn)
+                Học tốt nhé bạn trước màn hình! 🐧
+            </p>
+          </div>
+          <button id="logoutBtn" class="btn btn-secondary" type="button">Khoá lại</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong id="totalQuestions">35</strong>
+            <span>Tổng số câu hỏi</span>
+          </div>
+          <div class="stat">
+            <strong id="answeredCountHero">0</strong>
+            <span>Số câu đã chọn</span>
+          </div>
+          <div class="stat">
+            <strong id="remainingCountHero">35</strong>
+            <span>Số câu còn trống</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="layout">
+        <aside class="sidebar glass">
+          <div class="side-section">
+            <div class="side-title">Tiến độ làm bài</div>
+            <div class="progress-shell">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div class="progress-text">
+              <span id="progressLabel">0 / 35 câu</span>
+              <span id="progressPercent">0%</span>
+            </div>
+          </div>
+
+          <div class="side-section">
+            <div class="side-title">Điều hướng nhanh</div>
+            <div id="questionGrid" class="question-grid"></div>
+          </div>
+
+          <div class="side-section">
+            <div class="side-title">Thao tác</div>
+            <div style="display:grid; gap:10px;">
+              <button id="submitBtn" class="btn btn-primary" type="button">Nộp bài và chấm điểm</button>
+              <button id="summaryBtn" class="btn btn-secondary" type="button">Xem tổng hợp</button>
+              <button id="resetBtn" class="btn btn-secondary" type="button">Làm lại từ đầu</button>
+            </div>
+            <div class="footer-note">
+              Sau khi nộp bài, hệ thống sẽ tự chấm điểm cho bạn!
+            </div>
+            <div class="legend">
+              <div class="legend-item"><span class="legend-chip correct"></span><span>Đáp án đúng</span></div>
+              <div class="legend-item"><span class="legend-chip incorrect"></span><span>Lựa chọn sai</span></div>
+              <div class="legend-item"><span class="legend-chip missed"></span><span>Câu bỏ trống</span></div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="content">
+          <div class="toolbar glass">
+            <div class="toolbar-left">
+              <div class="pill">📘 <span id="toolbarQuestion">Câu 1 / 35</span></div>
+              <div class="pill">📝 <span id="toolbarStatus">Chưa chọn đáp án</span></div>
+            </div>
+            <div class="toolbar-right">
+              <button id="prevBtn" class="btn btn-secondary" type="button">← Câu trước</button>
+              <button id="nextBtn" class="btn btn-primary" type="button">Câu tiếp theo →</button>
+            </div>
+          </div>
+
+          <article id="questionCard" class="question-card glass"></article>
+
+          <section id="summaryPanel" class="summary-panel glass"></section>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const PASSWORD = 'dienygay';
+    const STORAGE_KEY = 'quiz-gk2-su-dia-state';
+    const AUTH_KEY = 'quiz-gk2-su-dia-auth';
+
+    const questions = [
+      {
+        number: 1,
+        text: 'Chiến tranh thuốc phiện diễn ra trong khoảng thời gian nào?',
+        options: ['1864-1868.', '1848-1850.', '1840-1842.'],
+        answer: 2
+      },
+      {
+        number: 2,
+        text: 'Sau thất bại trong cuộc chiến tranh thuốc phiện, chính quyền Mãn Thanh đã buộc phải kí kết với Anh bản hiệp ước nào sau đây?',
+        options: ['Hiệp ước Tân Sửu.', 'Hiệp ước Hoàng Phố.', 'Hiệp ước Nam Kinh.'],
+        answer: 2
+      },
+      {
+        number: 3,
+        text: 'Từ năm 1840 – 1842, lấy cớ triều đình nhà Thanh ngăn cấm buôn bán thuốc phiện, nên đế quốc nào đã gây chiến với Trung Quốc?',
+        options: ['Pháp.', 'Anh.', 'Hà Lan.'],
+        answer: 1
+      },
+      {
+        number: 4,
+        text: 'Vào thế kỉ XIX, Trung Quốc trở thành đối tượng xâm lược của lực lượng nào?',
+        options: ['Các nước phong kiến châu Á.', 'Các nước đế quốc.', 'Các nước thuộc địa ở châu Phi.'],
+        answer: 1
+      },
+      {
+        number: 5,
+        text: 'Vào thế kỉ XIX, nguyên nhân nào khiến Trung Quốc trở thành đối tượng xâm lược của các nước đế quốc?',
+        options: ['Nguyên liệu và thị trường tiêu thụ.', 'Nhà Thanh suy yếu.', 'Chiến tranh thế giới thứ 2.'],
+        answer: 0
+      },
+      {
+        number: 6,
+        text: 'Ngày 10/10/1911, Trung Quốc Đồng minh hội phát động cuộc khởi nghĩa ở đâu?',
+        options: ['Vũ Xương.', 'Tứ Xuyên.', 'Nam Kinh.'],
+        answer: 0
+      },
+      {
+        number: 7,
+        text: 'Lấy cớ triều đình nhà Thanh ngăn cấm buôn bán thuốc phiện, Anh đã làm gì?',
+        options: ['Gây chiến với Trung Quốc.', 'Thương thuyết với nhà Thanh.', 'Ngang nhiên buôn bán thuốc phiện.'],
+        answer: 0
+      },
+      {
+        number: 8,
+        text: 'Nội dung nào không phản ánh đúng những chính sách cải cách của Thiên hoàng Minh Trị trên lĩnh vực kinh tế?',
+        options: ['Cho phép mua bán ruộng đất.', 'Thống nhất tiền tệ và thị trường.', 'Kìm hãm kinh tế tư bản chủ nghĩa.'],
+        answer: 2
+      },
+      {
+        number: 9,
+        text: 'Sau cuộc Duy tân Minh Trị, Hiến pháp của nước Nhật được ban hành năm nào?',
+        options: ['1889.', '1890', '1885'],
+        answer: 0
+      },
+      {
+        number: 10,
+        text: 'Nội dung nào được thực hiện trong chương trình giáo dục của cuộc Duy tân Minh Trị?',
+        options: ['Pháp luật.', 'Giáo lý Thiên chúa giáo.', 'Thi hành chế độ giáo dục bắt buộc.'],
+        answer: 2
+      },
+      {
+        number: 11,
+        text: 'Cuộc Duy tân Minh Trị đã thành lập chính phủ theo mô hình của Đức sau thống nhất, ban hành Hiến pháp, lập Quốc hội. Nội dung đó thuộc lĩnh vực nào?',
+        options: ['Chính trị.', 'Kinh tế', 'Giáo dục'],
+        answer: 0
+      },
+      {
+        number: 12,
+        text: 'Đâu là nội dung chính về chính trị của cuộc Duy tân Minh Trị?',
+        options: ['Thành lập chính phủ theo mô hình của Đức sau thống nhất, ban hành Hiến pháp, lập Quốc hội.', 'Tổ chức và huấn luyện quân đội theo kiểu phương Tây, đóng tàu chiến.', 'Thi hành chế độ giáo dục bắt buộc, cử thanh niên ưu tú đi du học phương Tây.'],
+        answer: 0
+      },
+      {
+        number: 13,
+        text: 'Nội dung nào sau đây thuộc lĩnh vực giáo dục của cuộc Duy tân Minh Trị ở Nhật Bản?',
+        options: ['Phát triển kinh tế tư bản chủ nghĩa.', 'Cử thanh niên ưu tú du học phương Tây.', 'Đóng tàu chiến theo kiểu phương Tây.'],
+        answer: 1
+      },
+      {
+        number: 14,
+        text: 'Khi Nhật Bản bước vào thời đại canh tân đất nước, lịch sử gọi là gì?',
+        options: ['Chế độ quân chủ lập hiến.', 'Chế độ quân chủ chuyên chế.', 'Cuộc Duy tân Minh Trị.'],
+        answer: 2
+      },
+      {
+        number: 15,
+        text: 'Năm 1885, Giai cấp tư sản nào đã thành lập Đảng Quốc Đại?',
+        options: ['Giai cấp tư sản Ấn Độ.', 'Giai cấp tư sản Anh.', 'Giai cấp tư sản Hà Lan.'],
+        answer: 0
+      },
+      {
+        number: 16,
+        text: 'Lực lượng nào đã thực hiện chính sách cướp đoạt ruộng đất để lập đồn điền, gây thiếu hụt lương thực và nạn đói ở Ấn Độ trong nửa sau thế kỉ XIX?',
+        options: ['Anh.', 'Pháp.', 'Nga'],
+        answer: 0
+      },
+      {
+        number: 17,
+        text: 'Trong quá trình khai thác thuộc địa Ấn Độ, trên lĩnh vực sản xuất nông nghiệp, thực dân Anh đã thực hiện chính sách nào dưới đây?',
+        options: ['Cướp đoạt ruộng đất để lập đồn điền.', 'Phát triển công nghiệp chế biến.', 'Đẩy mạnh hoạt động khai thác mỏ.'],
+        answer: 0
+      },
+      {
+        number: 18,
+        text: 'Mục đích chủ yếu của thực dân Anh khi khai thác thuộc địa ở Ấn Độ là gì?',
+        options: ['Cung cấp nguyên liệu cho công nghiệp Anh.', 'Phát triển thương mại quốc tế cho Ấn Độ.', 'Xây dựng nền kinh tế tự chủ cho Ấn Độ.'],
+        answer: 0
+      },
+      {
+        number: 19,
+        text: 'Trong những năm 1905 - 1911, Đảng Quốc đại đã lãnh đạo nhân dân Ấn Độ thực hiện cuộc đấu tranh nào dưới đây?',
+        options: ['Phong trào Thái bình Thiên quốc.', 'Khởi nghĩa Xi-pay.', 'Đấu tranh chống chia cắt xứ Ben-gan.'],
+        answer: 2
+      },
+      {
+        number: 20,
+        text: 'Cuộc đấu tranh nào điển hình cho các cuộc đấu tranh của Ấn Độ diễn ra vào đầu thế kỉ XX?',
+        options: ['Phong trào Thái bình Thiên quốc', 'Cuộc nổi dậy của công nhân Bom-bay.', 'Đấu tranh chống chia cắt xứ Ben-gan.'],
+        answer: 1
+      },
+      {
+        number: 21,
+        text: 'Năm 1885, giai cấp tư sản Ấn Độ đã thành lập tổ chức nào?',
+        options: ['Đảng xã hội dân chủ.', 'Đảng dân chủ tự do.', 'Đảng Quốc đại.'],
+        answer: 2
+      },
+      {
+        number: 22,
+        text: 'Nội dung nào sau đây không phản ánh đúng hậu quả từ chính sách khai thác kinh tế của thực dân Anh đối với Ấn Độ?',
+        options: ['Kinh tế phát triển thiếu cân đối.', 'Kinh tế Ấn Độ có sự phát triển vượt bậc.', 'Tài nguyên đất nước dần vơi cạn.'],
+        answer: 1
+      },
+      {
+        number: 23,
+        text: 'Ý nào sau đây đúng với đặc điểm của đất Feralit?',
+        options: ['Màu nâu, giàu chất dinh dưỡng.', 'Màu đỏ vàng, chua, nghèo badơ.', 'Tầng đất dày, phì nhiêu.'],
+        answer: 1
+      },
+      {
+        number: 24,
+        text: 'Đất phù sa sông không có đặc điểm nào sau đây?',
+        options: ['Đất bị chua nhiều.', 'Đất có màu nâu.', 'Giàu dinh dưỡng.'],
+        answer: 0
+      },
+      {
+        number: 25,
+        text: 'Trong nông nghiệp, đất feralit được khai thác và sử dụng chủ yếu để trồng loại cây nào sau đây?',
+        options: ['Cây lúa nước.', 'Cây lương thực.', 'Cây công nghiệp.'],
+        answer: 2
+      },
+      {
+        number: 26,
+        text: 'Loại cây nào sau đây ít được trồng ở khu vực có đất phù sa?',
+        options: ['Cây hoa màu.', 'Cây hàng năm.', 'Cây lâu năm.'],
+        answer: 2
+      },
+      {
+        number: 27,
+        text: 'Đất feralit ở nước ta có giá trị sử dụng trong sản xuất những ngành nào?',
+        options: ['Công nghiệp, nông nghiêp.', 'Nông nghiệp, thủy sản.', 'Nông nghiệp, lâm nghiệp.'],
+        answer: 2
+      },
+      {
+        number: 28,
+        text: 'Ở nước ta, đất phù sa được sử dụng chủ yếu trong nông nghiệp để trồng loại cây nào?',
+        options: ['Cây lúa nước.', 'Cây lương thực', 'Cây rau đậu.'],
+        answer: 0
+      },
+      {
+        number: 29,
+        text: 'Đất Feralit có màu gì?',
+        options: ['Nâu.', 'Xám.', 'Đỏ vàng.'],
+        answer: 2
+      },
+      {
+        number: 30,
+        text: 'Nhóm đất nào thích hợp để canh tác cây lúa, hoa màu và cây công nghiệp hằng năm?',
+        options: ['Feralit.', 'Badan.', 'Feralit.', 'Phù sa.'],
+        answer: 3
+      },
+      {
+        number: 31,
+        text: 'Nhóm đất phù sa có đặc điểm nào sau đây?',
+        options: ['Có chứa nhiều ôxít sắt và ôxít nhôm.', 'Lớp vỏ phong hoá dày, đất thoáng khí.', 'Đất có độ phì cao, rất giàu dinh dưỡng.'],
+        answer: 2
+      },
+      {
+        number: 32,
+        text: 'Trong lâm nghiệp, đất feralit thích hợp trồng rừng gì?',
+        options: ['Rừng nguyên sinh.', 'Rừng phòng hộ.', 'Rừng sản xuất.'],
+        answer: 2
+      },
+      {
+        number: 33,
+        text: 'Đất phù sa tơi xốp, phì nhiêu thích hợp nhất với loại nào dưới đây?',
+        options: ['Sản xuất nông nghiệp.', 'Sản xuất thủy sản.', 'Chăn nuôi gia súc.'],
+        answer: 0
+      },
+      {
+        number: 34,
+        text: 'Đặc điểm chung của sinh vật Việt Nam là gì?',
+        options: ['Phong phú và đa dạng', 'Khan hiếm.', 'Tương đối nhiều.'],
+        answer: 0
+      },
+      {
+        number: 35,
+        text: 'Hệ sinh thái rừng ngập mặn phân bố chủ yếu ở khu vực nào sau đây?',
+        options: ['Cửa sông, ven biển.', 'Vùng đồng bằng.', 'Ở vùng đồi núi.'],
+        answer: 0
+      }
+    ];
+
+    const state = {
+      current: 0,
+      answers: Array(questions.length).fill(null),
+      submitted: false
+    };
+
+    const els = {
+      lockScreen: document.getElementById('lockScreen'),
+      mainApp: document.getElementById('mainApp'),
+      passwordForm: document.getElementById('passwordForm'),
+      passwordInput: document.getElementById('passwordInput'),
+      passwordError: document.getElementById('passwordError'),
+      logoutBtn: document.getElementById('logoutBtn'),
+      totalQuestions: document.getElementById('totalQuestions'),
+      answeredCountHero: document.getElementById('answeredCountHero'),
+      remainingCountHero: document.getElementById('remainingCountHero'),
+      progressBar: document.getElementById('progressBar'),
+      progressLabel: document.getElementById('progressLabel'),
+      progressPercent: document.getElementById('progressPercent'),
+      questionGrid: document.getElementById('questionGrid'),
+      submitBtn: document.getElementById('submitBtn'),
+      summaryBtn: document.getElementById('summaryBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      toolbarQuestion: document.getElementById('toolbarQuestion'),
+      toolbarStatus: document.getElementById('toolbarStatus'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      questionCard: document.getElementById('questionCard'),
+      summaryPanel: document.getElementById('summaryPanel')
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.answers) && typeof parsed.current === 'number') {
+          state.answers = parsed.answers.slice(0, questions.length);
+          while (state.answers.length < questions.length) state.answers.push(null);
+          state.current = Math.max(0, Math.min(questions.length - 1, parsed.current));
+          state.submitted = Boolean(parsed.submitted);
+        }
+      } catch (_) {}
+    }
+
+    function setAuthenticated(value) {
+      localStorage.setItem(AUTH_KEY, value ? '1' : '0');
+    }
+
+    function isAuthenticated() {
+      return localStorage.getItem(AUTH_KEY) === '1';
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function answeredCount() {
+      return state.answers.filter(answer => answer !== null).length;
+    }
+
+    function correctCount() {
+      return questions.reduce((count, question, index) => {
+        return count + (state.answers[index] === question.answer ? 1 : 0);
+      }, 0);
+    }
+
+    function updateProgress() {
+      const total = questions.length;
+      const answered = answeredCount();
+      const percent = Math.round((answered / total) * 100);
+
+      els.totalQuestions.textContent = total;
+      els.answeredCountHero.textContent = answered;
+      els.remainingCountHero.textContent = total - answered;
+      els.progressBar.style.width = percent + '%';
+      els.progressLabel.textContent = `${answered} / ${total} câu`;
+      els.progressPercent.textContent = percent + '%';
+      els.toolbarQuestion.textContent = `Câu ${state.current + 1} / ${total}`;
+      if (state.submitted) {
+        const selected = state.answers[state.current];
+        const correct = questions[state.current].answer;
+        els.toolbarStatus.textContent = selected === null
+          ? 'Đã nộp bài · Bỏ trống'
+          : selected === correct
+            ? 'Đã nộp bài · Trả lời đúng'
+            : 'Đã nộp bài · Trả lời sai';
+      } else {
+        els.toolbarStatus.textContent = state.answers[state.current] === null ? 'Chưa chọn đáp án' : 'Đã chọn đáp án';
+      }
+
+      [...els.questionGrid.children].forEach((button, index) => {
+        button.classList.toggle('active', index === state.current);
+        button.classList.toggle('done', state.answers[index] !== null);
+      });
+    }
+
+    function renderNav() {
+      els.questionGrid.innerHTML = questions
+        .map((q, index) => `
+          <button class="q-nav" type="button" data-index="${index}" aria-label="Đi tới câu ${q.number}">
+            ${q.number}
+          </button>
+        `)
+        .join('');
+
+      els.questionGrid.addEventListener('click', (event) => {
+        const btn = event.target.closest('.q-nav');
+        if (!btn) return;
+        state.current = Number(btn.dataset.index);
+        saveState();
+        renderQuestion();
+      });
+    }
+
+    function renderQuestion() {
+      const q = questions[state.current];
+      const currentAnswer = state.answers[state.current];
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+      els.questionCard.innerHTML = `
+        <div class="question-meta">
+          <div class="question-no">📍 Câu ${q.number}</div>
+          <div class="badge">${q.options.length} phương án</div>
+        </div>
+        <h3 class="question-title">${escapeHtml(q.text)}</h3>
+        <div class="options">
+          ${q.options.map((option, idx) => {
+            const isCorrect = state.submitted && idx === q.answer;
+            const isWrong = state.submitted && currentAnswer === idx && idx !== q.answer;
+            const isMissed = state.submitted && currentAnswer === null && idx === q.answer;
+            const optionClass = isCorrect ? 'correct-answer' : isWrong ? 'wrong-answer' : isMissed ? 'missed-answer' : '';
+            const tag = isCorrect
+              ? '<div class="option-tag correct">✓ Đáp án đúng</div>'
+              : isWrong
+                ? '<div class="option-tag wrong">✕ Bạn chọn đáp án này</div>'
+                : '';
+
+            return `
+              <div class="option ${optionClass}">
+                <input
+                  type="radio"
+                  name="question-${q.number}"
+                  id="q${q.number}-o${idx}"
+                  value="${idx}"
+                  ${currentAnswer === idx ? 'checked' : ''}
+                  ${state.submitted ? 'disabled' : ''}
+                />
+                <label for="q${q.number}-o${idx}">
+                  <div class="option-bullet">${letters[idx]}</div>
+                  <div class="option-text">
+                    ${escapeHtml(option)}
+                    ${tag}
+                  </div>
+                </label>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="question-actions">
+          <button class="btn btn-secondary" type="button" id="clearAnswerBtn" ${state.submitted ? 'disabled style="opacity:0.55; cursor:not-allowed;"' : ''}>Xoá lựa chọn</button>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-left:auto;">
+            <button class="btn btn-secondary" type="button" id="innerPrevBtn">← Câu trước</button>
+            <button class="btn btn-primary" type="button" id="innerNextBtn">Câu tiếp theo →</button>
+          </div>
+        </div>
+      `;
+
+      els.questionCard.querySelectorAll('input[type="radio"]').forEach((input) => {
+        input.addEventListener('change', () => {
+          if (state.submitted) return;
+          state.answers[state.current] = Number(input.value);
+          saveState();
+          updateProgress();
+          renderSummary();
+        });
+      });
+
+      document.getElementById('clearAnswerBtn').addEventListener('click', () => {
+        if (state.submitted) return;
+        state.answers[state.current] = null;
+        saveState();
+        renderQuestion();
+        renderSummary();
+      });
+
+      document.getElementById('innerPrevBtn').addEventListener('click', goPrev);
+      document.getElementById('innerNextBtn').addEventListener('click', goNext);
+
+      updateProgress();
+    }
+
+    function renderSummary() {
+      const answered = answeredCount();
+      const total = questions.length;
+      const remaining = total - answered;
+      const correct = correctCount();
+      const wrong = state.submitted ? answered - correct : 0;
+      const percent = Math.round((correct / total) * 100);
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+      els.summaryPanel.innerHTML = `
+        <div class="summary-top">
+          <div>
+            <span class="badge">📊 Tổng hợp lựa chọn</span>
+            <h3 style="font-size: clamp(24px, 2.6vw, 34px); margin-top: 14px; letter-spacing: -0.03em;">Tình trạng hoàn thành bài trắc nghiệm</h3>
+            <p>${state.submitted ? 'Bài đã được nộp và chấm tự động. Các câu đúng, sai và bỏ trống đã được đánh dấu trực tiếp trên từng câu hỏi.' : 'Bạn có thể kiểm tra tiến độ trước khi nộp bài. Hệ thống sẽ chấm điểm tự động ngay khi bấm nộp bài. Bấm Ẩn tổng hợp để có thể làm lại!'}</p>
+          </div>
+          <button id="closeSummaryBtn" class="btn btn-secondary" type="button">Ẩn tổng hợp</button>
+        </div>
+
+        ${state.submitted ? `
+          <div class="score-banner">
+            <strong>${correct} / ${total} điểm câu đúng · ${percent}%</strong>
+            <div style="color: var(--muted); line-height: 1.65;">Đã trả lời đúng ${correct} câu, sai ${wrong} câu, bỏ trống ${remaining} câu.</div>
+          </div>
+        ` : ''}
+
+        <div class="summary-cards">
+          <div class="summary-card">
+            <strong>${total}</strong>
+            <span>Tổng số câu hỏi trong bộ đề</span>
+          </div>
+          <div class="summary-card">
+            <strong>${answered}</strong>
+            <span>Số câu đã được chọn phương án</span>
+          </div>
+          <div class="summary-card">
+            <strong>${remaining}</strong>
+            <span>Số câu hiện vẫn chưa chọn</span>
+          </div>
+        </div>
+
+        <div class="review-list">
+          ${questions.map((q, idx) => {
+            const selected = state.answers[idx];
+            const hasAnswer = selected !== null;
+            const isCorrect = selected === q.answer;
+            const detail = !state.submitted
+              ? (hasAnswer ? `Đã chọn ${letters[selected]} — ${escapeHtml(q.options[selected])}` : 'Chưa chọn đáp án')
+              : (!hasAnswer
+                  ? `Bỏ trống · Đáp án đúng là ${letters[q.answer]} — ${escapeHtml(q.options[q.answer])}`
+                  : isCorrect
+                    ? `Đúng · ${letters[selected]} — ${escapeHtml(q.options[selected])}`
+                    : `Sai · Bạn chọn ${letters[selected]} — ${escapeHtml(q.options[selected])}. Đáp án đúng là ${letters[q.answer]} — ${escapeHtml(q.options[q.answer])}`);
+            const statusClass = !state.submitted
+              ? (hasAnswer ? 'done' : 'todo')
+              : (!hasAnswer ? 'todo' : isCorrect ? 'done' : 'todo');
+            const statusText = !state.submitted
+              ? (hasAnswer ? 'Đã trả lời' : 'Chưa trả lời')
+              : (!hasAnswer ? 'Bỏ trống' : isCorrect ? 'Đúng' : 'Sai');
+            return `
+              <div class="review-item">
+                <div>
+                  <strong>Câu ${q.number}</strong>
+                  <span>${detail}</span>
+                </div>
+                <span class="status ${statusClass}">${statusText}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const closeBtn = document.getElementById('closeSummaryBtn');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          els.summaryPanel.classList.remove('show');
+          els.summaryPanel.style.display = 'none';
+        });
+      }
+    }
+
+    function goPrev() {
+      if (state.current > 0) {
+        state.current -= 1;
+        saveState();
+        renderQuestion();
+      }
+    }
+
+    function goNext() {
+      if (state.current < questions.length - 1) {
+        state.current += 1;
+        saveState();
+        renderQuestion();
+      }
+    }
+
+    function openSummary() {
+      renderSummary();
+      els.summaryPanel.style.display = 'block';
+      els.summaryPanel.classList.add('show');
+      els.summaryPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetQuiz() {
+      if (!confirm('Bạn có chắc muốn xoá toàn bộ lựa chọn và làm lại từ đầu?')) return;
+      state.current = 0;
+      state.answers = Array(questions.length).fill(null);
+      state.submitted = false;
+      saveState();
+      renderQuestion();
+      renderSummary();
+      els.summaryPanel.classList.remove('show');
+      els.summaryPanel.style.display = 'none';
+    }
+
+    function submitQuiz() {
+      if (state.submitted) {
+        openSummary();
+        return;
+      }
+
+      const answered = answeredCount();
+      const blank = questions.length - answered;
+      const message = blank > 0
+        ? `Bạn còn ${blank} câu chưa chọn. Vẫn nộp bài và chấm điểm ngay?`
+        : 'Bạn chắc chắn muốn nộp bài và chấm điểm ngay?';
+
+      if (!confirm(message)) return;
+
+      state.submitted = true;
+      saveState();
+      renderQuestion();
+      renderSummary();
+      openSummary();
+    }
+
+    function unlock() {
+      els.lockScreen.classList.add('hidden');
+      els.mainApp.classList.remove('hidden');
+      setAuthenticated(true);
+      loadState();
+      renderNav();
+      renderQuestion();
+      renderSummary();
+      els.summaryPanel.style.display = 'none';
+    }
+
+    function lockApp() {
+      setAuthenticated(false);
+      els.mainApp.classList.add('hidden');
+      els.lockScreen.classList.remove('hidden');
+      els.passwordInput.value = '';
+      els.passwordError.textContent = '';
+    }
+
+    els.passwordForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = els.passwordInput.value.trim();
+      if (value !== PASSWORD) {
+        els.passwordError.textContent = 'Mật khẩu không đúng. Vui lòng thử lại.';
+        return;
+      }
+      els.passwordError.textContent = '';
+      unlock();
+    });
+
+    els.prevBtn.addEventListener('click', goPrev);
+    els.nextBtn.addEventListener('click', goNext);
+    els.submitBtn.addEventListener('click', submitQuiz);
+    els.summaryBtn.addEventListener('click', openSummary);
+    els.resetBtn.addEventListener('click', resetQuiz);
+    els.logoutBtn.addEventListener('click', lockApp);
+
+    if (isAuthenticated()) {
+      unlock();
+    }
+  </script>
+</body>
+</html>
